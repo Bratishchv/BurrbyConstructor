@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Burrbedy Constructor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .constructor-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: #0a0a0a;
+            padding: 25px 20px;
+            border-bottom: 2px solid #ff4500;
+            margin-bottom: 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .constructor-item {
+            background: #1a1a1a;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 3px solid #ff4500;
+        }
+
+        .form-group {
+            margin: 20px 0;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ff4500;
+            font-weight: bold;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: #000;
+            color: white;
+            border: 2px solid #ff4500;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff4500, #ff6b35);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 69, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #333, #555);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #00a86b, #00cc7e);
+            display: block;
+            width: 100%;
+            margin: 20px 0;
+            font-size: 18px;
+            padding: 15px;
+        }
+
+        h1 {
+            color: #ff4500;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff4500;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #ff4500;
+            margin: 20px 0 15px 0;
+        }
+
+        h4 {
+            color: #ffffff;
+            margin: 15px 0 10px 0;
+        }
+
+        .formatting-help {
+            color: #cccccc;
+            font-size: 12px;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #00a86b, #00cc7e);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .data-output {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ff4500;
+            margin: 20px 0;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .service-controls {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="constructor-container">
+        <div class="header">
+            <h1>Burrbedy Constructor</h1>
+            <p>Редактируйте содержимое магазина и скопируйте обновлённые данные</p>
+        </div>
+
+        <div id="app">
+            <!-- Интерфейс будет сгенерирован JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Данные по умолчанию
+        let storeData = {
+            categories: [
+                {
+                    id: 1,
+                    name: '2D игры',
+                    services: [
+                        { 
+                            id: 1, 
+                            name: 'Простая аркада',
+                            description: 'Классическая аркадная игра с простым геймплеем'
+                        },
+                        { 
+                            id: 2, 
+                            name: 'Казуальная игра',
+                            description: 'Лёгкая игра для коротких игровых сессий'
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: '3D модели',
+                    services: [
+                        { 
+                            id: 3, 
+                            name: 'Персонаж для игр',
+                            description: 'Детализированный 3D персонаж для вашего проекта'
+                        },
+                        { 
+                            id: 4, 
+                            name: 'Архитектурная модель',
+                            description: 'Точная 3D модель здания или интерьера'
+                        }
+                    ]
+                }
+            ],
+            aboutText: '<strong>Burrbedy</strong>. Мы совсем недавно появились на рынке. Но с выгодными условиями. Бесплатная доставка курьером до двери. Мы сохраняем актуальность. Каждый сезон или месяц — новая фишка. Это только начало. Уникальные товары. Сама выгода – уже здесь!',
+            deliveryMethods: [
+                { id: 1, name: 'Доставка до двери' },
+                { id: 2, name: 'Самовывоз' }
+            ]
+        };
+
+        // Загрузка данных из localStorage если есть
+        function loadData() {
+            const saved = localStorage.getItem('burrbedy-data');
+            if (saved) {
+                try {
+                    storeData = JSON.parse(saved);
+                } catch (e) {
+                    console.error('Ошибка загрузки данных:', e);
+                }
+            }
+            renderInterface();
+        }
+
+        // Сохранение данных в localStorage
+        function saveData() {
+            localStorage.setItem('burrbedy-data', JSON.stringify(storeData));
+            renderInterface();
+        }
+
+        // Генерация кода для вставки в index.html
+        function generateDataCode() {
+            return `<script>
+    const storeData = ${JSON.stringify(storeData, null, 4)};
+<\/script>`;
+        }
+
+        // Копирование в буфер обмена
+        function copyToClipboard() {
+            const code = generateDataCode();
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Данные скопированы в буфер обмена! Вставьте их в файл index.html');
+            }).catch(err => {
+                // Fallback для старых браузеров
+                const textArea = document.createElement('textarea');
+                textArea.value = code;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Данные скопированы в буфер обмена! Вставьте их в файл index.html');
+            });
+        }
+
+        // Функции для работы с категориями
+        function addCategory() {
+            const newCat = {
+                id: Date.now(),
+                name: 'Новый раздел',
+                services: []
+            };
+            storeData.categories.push(newCat);
+            saveData();
+        }
+
+        function updateCategory(id, newName) {
+            const category = storeData.categories.find(cat => cat.id === id);
+            if (category) category.name = newName;
+            saveData();
+        }
+
+        function deleteCategory(id) {
+            if (confirm('Вы уверены, что хотите удалить этот раздел?')) {
+                storeData.categories = storeData.categories.filter(cat => cat.id !== id);
+                saveData();
+            }
+        }
+
+        // Функции для работы с услугами
+        function addService(categoryId) {
+            const newService = {
+                id: Date.now(),
+                name: 'Новая услуга',
+                description: 'Описание услуги'
+            };
+            const category = storeData.categories.find(cat => cat.id === categoryId);
+            if (category) category.services.push(newService);
+            saveData();
+        }
+
+        function updateService(categoryId, serviceId, field, value) {
+            const category = storeData.categories.find(cat => cat.id === categoryId);
+            if (category) {
+                const service = category.services.find(s => s.id === serviceId);
+                if (service) service[field] = value;
+            }
+            saveData();
+        }
+
+        function deleteService(categoryId, serviceId) {
+            if (confirm('Вы уверены, что хотите удалить эту услугу?')) {
+                const category = storeData.categories.find(cat => cat.id === categoryId);
+                if (category) {
+                    category.services = category.services.filter(s => s.id !== serviceId);
+                }
+                saveData();
+            }
+        }
+
+        // Функции для работы со способами доставки
+        function addDeliveryMethod() {
+            const newMethod = {
+                id: Date.now(),
+                name: 'Новый способ доставки'
+            };
+            storeData.deliveryMethods.push(newMethod);
+            saveData();
+        }
+
+        function updateDeliveryMethod(id, newName) {
+            const method = storeData.deliveryMethods.find(m => m.id === id);
+            if (method) method.name = newName;
+            saveData();
+        }
+
+        function deleteDeliveryMethod(id) {
+            if (confirm('Вы уверены, что хотите удалить этот способ доставки?')) {
+                storeData.deliveryMethods = storeData.deliveryMethods.filter(m => m.id !== id);
+                saveData();
+            }
+        }
+
+        // Рендеринг интерфейса
+        function renderInterface() {
+            const app = document.getElementById('app');
+            
+            app.innerHTML = `
+                <button class="btn btn-download" onclick="copyToClipboard()">
+                    📥 Скопировать данные для index.html
+                </button>
+
+                <h3>Раздел "О нас":</h3>
+                <div class="form-group">
+                    <label class="form-label">Текст о компании:</label>
+                    <textarea 
+                        class="form-textarea"
+                        oninput="storeData.aboutText = this.value; saveData()"
+                        placeholder="Введите текст о компании..."
+                    >${storeData.aboutText}</textarea>
+                    <div class="formatting-help">
+                        Можно использовать HTML-теги для форматирования: &lt;strong&gt;жирный текст&lt;/strong&gt;, &lt;em&gt;курсив&lt;/em&gt;, &lt;br&gt; для переноса строки
+                    </div>
+                </div>
+                
+                <h3>Разделы магазина:</h3>
+                ${storeData.categories.map(category => `
+                    <div class="constructor-item">
+                        <div class="form-group">
+                            <label class="form-label">Название раздела:</label>
+                            <input 
+                                class="form-input"
+                                value="${category.name}"
+                                oninput="updateCategory(${category.id}, this.value)"
+                            />
+                        </div>
+                        
+                        <h4>Услуги в этом разделе:</h4>
+                        ${category.services.map(service => `
+                            <div class="constructor-item">
+                                <div class="form-group">
+                                    <label class="form-label">Название услуги:</label>
+                                    <input 
+                                        class="form-input"
+                                        value="${service.name}"
+                                        oninput="updateService(${category.id}, ${service.id}, 'name', this.value)"
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Описание услуги:</label>
+                                    <input 
+                                        class="form-input"
+                                        value="${service.description}"
+                                        oninput="updateService(${category.id}, ${service.id}, 'description', this.value)"
+                                    />
+                                </div>
+                                <div class="service-controls">
+                                    <button class="btn btn-secondary" onclick="deleteService(${category.id}, ${service.id})">
+                                        Удалить услугу
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                        <div class="service-controls">
+                            <button class="btn" onclick="addService(${category.id})">
+                                + Добавить услугу
+                            </button>
+                            <button class="btn btn-secondary" onclick="deleteCategory(${category.id})">
+                                Удалить раздел
+                            </button>
+                        </div>
+                    </div>
+                `).join('')}
+                <button class="btn" onclick="addCategory()">
+                    + Добавить раздел
+                </button>
+
+                <h3>Способы доставки:</h3>
+                ${storeData.deliveryMethods.map(method => `
+                    <div class="constructor-item">
+                        <div class="form-group">
+                            <label class="form-label">Способ доставки:</label>
+                            <input 
+                                class="form-input"
+                                value="${method.name}"
+                                oninput="updateDeliveryMethod(${method.id}, this.value)"
+                            />
+                        </div>
+                        <button class="btn btn-secondary" onclick="deleteDeliveryMethod(${method.id})">
+                            Удалить способ доставки
+                        </button>
+                    </div>
+                `).join('')}
+                <button class="btn" onclick="addDeliveryMethod()">
+                    + Добавить способ доставки
+                </button>
+
+                <h3>Сгенерированные данные:</h3>
+                <div class="data-output">${generateDataCode()}</div>
+
+                <button class="btn btn-download" onclick="copyToClipboard()" style="margin-top: 30px;">
+                    📥 Скопировать данные для index.html
+                </button>
+            `;
+        }
+
+        // Инициализация
+        loadData();
+    </script>
+</body>
+</html>
